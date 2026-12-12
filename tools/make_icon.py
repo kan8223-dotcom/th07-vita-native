@@ -33,8 +33,9 @@ def main(path):
                     x = x0 + i * 6 * scale + col * scale
                     y = y0 + row * scale
                     draw.rectangle((x, y, x + scale - 1, y + scale - 1), fill=(250, 246, 236))
+    # 8 bits a pixel, as the console's installer wants its sce_sys images (a 2-bit PNG can be refused with 0x8010113D).
     image.quantize(colors=16, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(
-        path, format="PNG", optimize=True)
+        path, format="PNG", bits=8)
 
 
 if __name__ == "__main__":
